@@ -2,6 +2,7 @@ import allure
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.action_chains import ActionChains
 
 TIMEOUT = 10
 
@@ -41,8 +42,7 @@ class BasePage:
 
     @allure.step("Подождать и проверить, что атрибут элемента содержит текст")
     def wait_for_attribute(self, locator, attribute, value, timeout=TIMEOUT):
-        return WebDriverWait(self.driver, timeout).until(
-            EC.text_to_be_present_in_element_attribute(locator, attribute, value))
+        return WebDriverWait(self.driver, timeout).until(EC.text_to_be_present_in_element_attribute(locator, attribute, value))
     
     @allure.step("Элемент отсутствует на странице")
     def is_element_not_present(self, locator, timeout=TIMEOUT):
@@ -51,14 +51,14 @@ class BasePage:
             return False
         except:
             return True
+        
     @allure.step("Найти элемент")    
     def find_element(self, locator, timeout=10):
         return WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located(locator))
 
     @allure.step("Подождать пока элемент скроется")
     def wait_for_element_invisible(self, locator, timeout=10):
-        return WebDriverWait(self.driver, timeout).until(
-            EC.invisibility_of_element_located(locator))
+        return WebDriverWait(self.driver, timeout).until(EC.invisibility_of_element_located(locator))
     
     @allure.step("Попытаться скрыть модальное окно")
     def try_close_modal(self, close_locator, overlay_locator, timeout=3):
@@ -91,3 +91,7 @@ class BasePage:
     @allure.step("Подождать, пока текст появится в одном из элементов")
     def wait_text_in_elements(self, locator, text, timeout=TIMEOUT):
         return WebDriverWait(self.driver, timeout).until(lambda d: any(text in element.text for element in d.find_elements(*locator)))
+    
+    @allure.step("Драг энд Дроп")
+    def drag_and_drop_element(self, source, target):
+        ActionChains(self.driver).drag_and_drop(source, target).perform()

@@ -1,7 +1,6 @@
 import allure
 from pages.base_page import BasePage
 from locators.main_page_locators import MainPageLocators
-from selenium.webdriver.common.action_chains import ActionChains
 
 
 class MainPage(BasePage):
@@ -37,9 +36,8 @@ class MainPage(BasePage):
     def drag_bun_to_constructor(self):
         ingredient = self.wait_for_element(MainPageLocators.INGREDIENT_R2_D3)
         drop_zone = self.wait_for_element(MainPageLocators.BUN_DROP_ZONE)
-        ActionChains(self.driver)\
-            .drag_and_drop(ingredient, drop_zone)\
-            .perform()
+        self.drag_and_drop_element(ingredient, drop_zone)
+
         
     @allure.step("Получить значение счётчика ингредиента")
     def get_counter_text(self):
